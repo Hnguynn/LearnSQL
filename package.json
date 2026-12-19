@@ -1,0 +1,15 @@
+{
+  "name": "sql-daily-learning-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SQL Daily Learning Platform - Nền tảng học SQL hằng ngày chạy local với SQLite",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "node -e \"const { spawn } = require('child_process'); const b = spawn('npm', ['--prefix', 'backend', 'run', 'dev'], { stdio: 'inherit', shell: true }); const f = spawn('npm', ['--prefix', 'frontend', 'run', 'dev'], { stdio: 'inherit', shell: true }); process.on('SIGINT', () => { b.kill(); f.kill(); process.exit(0); });\"",
+    "seed": "npm --prefix backend run seed",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "start": "npm --prefix backend run start",
+    "test:e2e": "npm --prefix backend run test:e2e"
+  }
+}
