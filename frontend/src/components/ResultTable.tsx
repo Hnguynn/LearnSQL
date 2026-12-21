@@ -14,9 +14,9 @@ export function ResultTable({ result, title }: { result: QueryResult; title?: st
           Truy vấn không trả về dòng nào (0 rows).
         </div>
       ) : (
-        <div className="max-h-72 overflow-auto">
+        <div className="max-h-96 overflow-auto overscroll-contain">
           <table className="min-w-full divide-y divide-slate-200 text-left text-xs dark:divide-slate-700/70">
-            <thead className="sticky top-0 bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
+            <thead className="sticky top-0 z-10 bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
               <tr>
                 {result.columns.map((col, idx) => (
                   <th key={`${col}-${idx}`} className="whitespace-nowrap px-3.5 py-2 font-semibold">

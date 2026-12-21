@@ -29,7 +29,8 @@ export function SqlEditor({ value, onChange, onRun, theme, minHeight = '140px' }
     <div className="overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700">
       <CodeMirror
         value={value}
-        height={minHeight}
+        minHeight={minHeight}
+        maxHeight="320px"
         theme={theme === 'dark' ? oneDark : 'light'}
         extensions={[sql(), runShortcut]}
         onChange={onChange}

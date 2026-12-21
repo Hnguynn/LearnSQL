@@ -322,7 +322,7 @@ export function getSandboxSchemaInfo(): SchemaTableInfo[] {
         pk: number;
       }[];
       const countRow = db.prepare(`SELECT COUNT(*) AS cnt FROM ${t.name}`).get() as { cnt: number };
-      const sampleRaw = db.prepare(`SELECT * FROM ${t.name} LIMIT 5`).all() as Record<string, unknown>[];
+      const sampleRaw = db.prepare(`SELECT * FROM ${t.name} LIMIT 100`).all() as Record<string, unknown>[];
       const sampleRows = sampleRaw.map((r) => ({ ...r }));
 
       return {

@@ -72,29 +72,37 @@ export function SchemaViewer({ defaultOpen = false }: { defaultOpen?: boolean })
                 ))}
               </div>
 
-              <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-[11px] dark:divide-slate-800">
-                  <thead className="bg-slate-50 dark:bg-slate-800/70">
-                    <tr>
-                      {current.columns.map((c) => (
-                        <th key={c.name} className="whitespace-nowrap px-2.5 py-1.5 font-semibold">
-                          {c.name}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {current.sampleRows.map((row, idx) => (
-                      <tr key={idx}>
+              <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-3 py-1.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-300">
+                  <span className="font-semibold">
+                    Hiển thị {current.sampleRows.length}/{current.rowCount} dòng
+                  </span>
+                  {current.sampleRows.length > 5 && <span>Cuộn xuống để xem thêm</span>}
+                </div>
+                <div className="max-h-80 overflow-auto overscroll-contain">
+                  <table className="min-w-full divide-y divide-slate-200 text-left text-[11px] dark:divide-slate-800">
+                    <thead className="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800">
+                      <tr>
                         {current.columns.map((c) => (
-                          <td key={c.name} className="whitespace-nowrap px-2.5 py-1.5 font-mono text-slate-600 dark:text-slate-300">
-                            {row[c.name] === null ? <span className="italic text-slate-400">NULL</span> : String(row[c.name])}
-                          </td>
+                          <th key={c.name} className="whitespace-nowrap px-2.5 py-1.5 font-semibold">
+                            {c.name}
+                          </th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      {current.sampleRows.map((row, idx) => (
+                        <tr key={idx}>
+                          {current.columns.map((c) => (
+                            <td key={c.name} className="whitespace-nowrap px-2.5 py-1.5 font-mono text-slate-600 dark:text-slate-300">
+                              {row[c.name] === null ? <span className="italic text-slate-400">NULL</span> : String(row[c.name])}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}
